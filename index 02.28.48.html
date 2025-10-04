@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Kỷ niệm 3 năm 💖</title>
+
+<!-- Font viết tay đẹp -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#000;
+  }
+  html,body{height:100%;margin:0;padding:0;background:var(--bg);overflow:hidden;}
+  body{
+    font-family: "Great Vibes", cursive;
+    color:#fff;
+  }
+
+  /* Starry background */
+  .stars {
+    position:fixed; inset:0; z-index:0;
+    background:
+      radial-gradient(2px 2px at 20% 10%, rgba(255,255,255,0.08) 0, transparent 40%),
+      radial-gradient(2px 2px at 80% 30%, rgba(255,255,255,0.06) 0, transparent 40%),
+      radial-gradient(2px 2px at 40% 80%, rgba(255,255,255,0.05) 0, transparent 40%),
+      radial-gradient(1.5px 1.5px at 60% 60%, rgba(255,255,255,0.04) 0, transparent 40%),
+      radial-gradient(1.5px 1.5px at 90% 10%, rgba(255,255,255,0.03) 0, transparent 40%),
+      linear-gradient(180deg, rgba(30,0,40,0.5), rgba(0,0,0,0.8));
+    filter: blur(2px) saturate(120%);
+    opacity:0.95;
+  }
+  /* subtle twinkle */
+  .stars::after {
+    content:"";
+    position:absolute; inset:0;
+    background:
+      radial-gradient(1px 1px at 25% 15%, rgba(255,255,255,0.18), transparent 30%),
+      radial-gradient(1px 1px at 68% 40%, rgba(255,255,255,0.14), transparent 30%),
+      radial-gradient(1px 1px at 42% 70%, rgba(255,255,255,0.12), transparent 30%);
+    mix-blend-mode: screen;
+    animation: twinkle 4s linear infinite;
+    opacity:0.6;
+  }
+  @keyframes twinkle { 0%{opacity:0.5}50%{opacity:0.9}100%{opacity:0.5} }
+
+  /* Center message */
+  #message {
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform: translate(-50%,-50%);
+    z-index:3;
+    width:88%;
+    text-align:center;
+    line-height:1.4;
+    pointer-events:none;
+    font-size: clamp(20px, 4.2vw, 42px);
+    padding: 0 10px;
+  }
+
+  /* 7-color neon shift */
+  @keyframes neon7 {
+    0%   { color:#ff66cc; text-shadow:0 0 6px #ff66cc, 0 0 18px #ff33cc; }
+    14%  { color:#ff99e6; text-shadow:0 0 6px #ff99e6, 0 0 18px #ff66ff; }
+    28%  { color:#ffffff; text-shadow:0 0 6px #fff, 0 0 18px #dfefff; }
+    42%  { color:#66ccff; text-shadow:0 0 6px #66ccff, 0 0 18px #33aaff; }
+    56%  { color:#66ffcc; text-shadow:0 0 6px #66ffcc, 0 0 18px #33ff99; }
+    70%  { color:#ffd166; text-shadow:0 0 6px #ffd166, 0 0 18px #ffb347; }
+    84%  { color:#ff8fb1; text-shadow:0 0 6px #ff8fb1, 0 0 18px #ff5fa5; }
+    100% { color:#ff66cc; text-shadow:0 0 6px #ff66cc, 0 0 18px #ff33cc; }
+  }
+
+  /* small subtitle style */
+  .sub {
+    font-size: clamp(14px, 2.2vw, 20px);
+    margin-top: 6px;
+    opacity:0.95;
+    font-family: "Great Vibes", cursive;
+  }
+
+  /* big heart pop */
+  .big-heart {
+    position:fixed;
+    left:50%;
+    top:32%;
+    transform:translateX(-50%) scale(0);
+    z-index:4;
+    font-size: 90px;
+    pointer-events:none;
+    opacity:0;
+    text-shadow: 0 8px 30px rgba(255,50,120,0.35);
+  }
+  .big-heart.show {
+    animation: heartPop 700ms cubic-bezier(.17,.67,.34,1) forwards;
+  }
+  @keyframes heartPop {
+    0% { transform: translateX(-50%) scale(0.2); opacity:0; }
+    40% { transform: translateX(-50%) scale(1.05); opacity:1; }
+    100% { transform: translateX(-50%) scale(1); opacity:0.85; }
+  }
+
+  /* falling elements style (used for final raining text/emoji) */
+  .fall {
+    position:fixed;
+    top:-12vh;
+    z-index:2;
+    pointer-events:none;
+    white-space:nowrap;
+    font-weight:700;
+    text-shadow: 0 0 6px rgba(255,255,255,0.12);
+    animation: fallDown linear forwards;
+    will-change: transform, opacity;
+    filter: drop-shadow(0 6px 12px rgba(0,0,0,0.6));
+  }
+  @keyframes fallDown {
+    0% { transform: translateY(-12vh) rotate(0deg); opacity:1; }
+    100% { transform: translateY(120vh) rotate(360deg); opacity:0; }
+  }
+
+  /* footer hint */
+  .hint {
+    position:fixed; left:12px; bottom:12px; z-index:5; font-size:12px; color:#ddd; opacity:0.7;
+  }
+
+  /* responsive tweak for letter body */
+  .letter-text { font-size: clamp(16px, 2.2vw, 24px); line-height:1.6; }
+</style>
+</head>
+<body>
+
+<div class="stars" aria-hidden="true"></div>
+
+<!-- big heart for transitions -->
+<div id="bigHeart" class="big-heart">❤️</div>
+
+<!-- main message container -->
+<div id="message"></div>
+
+<!-- small hint -->
+<div class="hint">Nếu trình duyệt chặn nhạc: click 1 lần vào trang để bật âm thanh.</div>
+
+<!-- audio (MP3 link you provided) -->
+<audio id="bgm" autoplay loop>
+  <source src="https://files.catbox.moe/wzlcv8.mp3" type="audio/mpeg">
+  <!-- fallback -->
+</audio>
+
+<script>
+/* -------------------------
+  CONTENTS (chèn sẵn theo yêu cầu)
+----------------------------*/
+const intro1 = "Hello anh iuuu 💗";
+const intro2 = "Gửi trai đẹp lòng em ❤️";
+
+const longText = `
+<div class="letter-text">
+<strong>Gửi trai đẹp lòng em ❤️</strong><br><br>
+Vậy là chúng mình đã đi cùng nhau được 3 năm rồi. 
+Em chỉ muốn nói lời cảm ơn anh thật nhiều — vì đã đến, đã yêu thương và kiên nhẫn với em. 
+Cảm ơn anh đã mang đến cho em nhiều niềm vui.<br><br>
+3 năm không quá dài cũng không quá ngắn, nhưng đủ để em biết rằng có anh là điều may mắn nhất. 
+Em mong rằng mình sẽ đi cùng nhau thật lâu, cùng nhau viết tiếp nhiều kỉ niệm đẹp và hạnh phúc hơn nữa.<br><br>
+Mong rằng tương lai của em là anh, mong rằng sau này em sẽ được nắm tay anh cùng nhau đi khắp mọi nơi và được gặp anh mỗi ngày.<br><br>
+“ Một đời dài như vậy, mong anh sẽ bên em thật lâu. 
+Một đời rộng như vậy, em chỉ muốn bên cạnh anh thôi….”<br><br>
+Yêu anhh nhiềuuuu. Mãi đợi anhh về❤️
+</div>
+`;
+
+const shortMessages = [
+  "Happy 3rd anniversary! 💖",
+  "I love u ❤️",
+  "Cảm ơn anh vì 3 năm 💕",
+  "Cảm ơn vì đã đến 🌸",
+  "Em yêu anhhh, Khánh Hưng 💫"
+];
+
+/* -------------------------
+  TIMING (ms)
+----------------------------*/
+const t0 = 0;
+const t_hello = 10000;   // 0-10s intro1
+const t_send  = 20000;   // 10-20s intro2
+const t_letter = 20000;  // 20-60s letter (starts at 20s)
+const letterDuration = 40000; // 40s (20s -> 60s)
+const afterLetter = t_letter + letterDuration; // 60000 (start short messages at 60s)
+const shortDisplay = 4000; // each short message displays 4s
+const finalRainDelay = afterLetter + shortMessages.length * shortDisplay; // when to start final rain
+
+/* -------------------------
+  UTIL & DISPLAY
+----------------------------*/
+const messageDiv = document.getElementById('message');
+const bigHeart = document.getElementById('bigHeart');
+
+function setStyledText(html, size = null) {
+  // apply neon 7-color animation to all text nodes by wrapping in span
+  // we'll set animation on the container
+  messageDiv.innerHTML = html;
+  messageDiv.style.animation = "neon7 6s linear infinite";
+  // ensure child elements inherit color animation
+  messageDiv.querySelectorAll('*').forEach(el=>{
+    el.style.animation = "neon7 6s linear infinite";
+  });
+  // adjust font-size if requested
+  if(size) messageDiv.style.fontSize = size;
+}
+
+/* show intro1 */
+setTimeout(()=> {
+  setStyledText(`<div>${intro1}</div>`, '48px');
+  // little heart pop
+  bigHeart.classList.add('show');
+  setTimeout(()=> bigHeart.classList.remove('show'), 800);
+}, t0);
+
+/* show intro2 */
+setTimeout(()=> {
+  setStyledText(`<div>${intro2}</div>`, '44px');
+  bigHeart.classList.add('show');
+  setTimeout(()=> bigHeart.classList.remove('show'), 800);
+}, t_hello);
+
+/* show long letter */
+setTimeout(()=> {
+  setStyledText(longText, '20px');
+}, t_letter);
+
+/* after letter: show short messages one by one */
+setTimeout(()=> {
+  let idx = 0;
+  function showShort(){
+    setStyledText(`<div>${shortMessages[idx]}</div>`, '40px');
+    idx++;
+    if(idx >= shortMessages.length) {
+      // after showing last short message, we'll wait for cycle completion and then start the raining of those messages
+      // keep rotating during this phase
+      // continue rotating on loop until finalRainDelay triggers
+    }
+  }
+  showShort();
+  const shortInterval = setInterval(showShort, shortDisplay);
+  // stop automatic rotating when finalRainDelay reached:
+  setTimeout(()=> clearInterval(shortInterval), shortMessages.length * shortDisplay + 500);
+}, afterLetter - shortMessages.length * shortDisplay); 
+// this scheduling ensures the short messages start exactly at afterLetter and cycle length is correct
+
+/* final: when short messages have been shown, start raining all of them + hearts */
+setTimeout(()=> {
+  // visually clear center
+  messageDiv.innerHTML = '';
+  // start raining: include both the short messages and hearts and some letter fragments
+  const rainPool = [...shortMessages, "💖","💞","💫"];
+  // spawn many falling items continuously for a while
+  const spawnCount = 200; // total items to spawn
+  let spawned = 0;
+  const spawnInterval = setInterval(()=>{
+    spawnFalling(rainPool);
+    spawned++;
+    if(spawned > spawnCount) clearInterval(spawnInterval);
+  }, 120); // density of fall
+
+  // also spawn a few heavy bursts
+  for(let b=0;b<6;b++){
+    setTimeout(()=> {
+      for(let k=0;k<20;k++){ spawnFalling(rainPool); }
+    }, 200 + b*350);
+  }
+}, finalRainDelay);
+
+/* function to spawn one falling element with neon color cycling */
+function spawnFalling(pool){
+  const el = document.createElement('div');
+  el.className = 'fall';
+  // pick random content
+  el.textContent = pool[Math.floor(Math.random()*pool.length)];
+  // position and size
+  const left = Math.random() * 95;
+  el.style.left = left + 'vw';
+  const fs = Math.floor(14 + Math.random()*28);
+  el.style.fontSize = fs + 'px';
+  // set animation duration
+  const dur = (3 + Math.random()*5).toFixed(2);
+  el.style.animationDuration = dur + 's';
+  // apply neon7 color animation but offset so they are not synchronized
+  const delay = (Math.random()*6).toFixed(2);
+  el.style.animation = `neon7 6s linear infinite ${delay}s, fallDown ${dur}s linear forwards`;
+  // slight rotation random
+  el.style.transform = `rotate(${Math.floor(Math.random()*60-30)}deg)`;
+  document.body.appendChild(el);
+  // remove after animation
+  setTimeout(()=> { try{ el.remove(); }catch(e){} }, (parseFloat(dur)*1000)+600);
+}
+
+/* optional: start bg audio (if browser blocks autop, user click to resume) */
+const bgm = document.getElementById('bgm');
+document.addEventListener('click', function allowAudio(){ 
+  if(bgm && bgm.paused){ try{ bgm.play(); }catch(e){} }
+  document.removeEventListener('click', allowAudio);
+});
+
+/* small safety: ensure message shows something if JS scheduling mismatched */
+setTimeout(()=> {
+  if(!messageDiv.innerHTML.trim()) {
+    setStyledText("<div>Happy 3rd anniversary! 💖</div>", '36px');
+  }
+}, 3000);
+</script>
+
+</body>
+</html>
